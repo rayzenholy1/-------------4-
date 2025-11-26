@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1: Forum</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message-box {
+            border: 1px solid #dcdcdc;
+            background-color: #f9f4f0; 
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .message-body {
+            font-size: 1em;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .form-section {
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .form-section h3 {
+            text-align: right;
+            font-size: 1em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .form-row label {
+            width: 120px;
+            padding-top: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .form-row input, 
+        .form-row textarea {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-row textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #e0e0e0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #333;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #d0d0d0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="messages-list">
+        <div class="message-box">
+            <div class="message-header">
+                <span class="author">Name</span>
+                <span class="date">10:05:00 22.03.2018</span>
+            </div>
+            <div class="message-body">
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Add new message:</h3>
+        
+        <div class="form-row">
+            <label for="username">Your name:</label>
+            <input type="text" id="username">
+        </div>
+
+        <div class="form-row">
+            <label for="messageText">Your message:</label>
+            <textarea id="messageText"></textarea>
+        </div>
+
+        <button id="sendBtn">Send</button>
+    </div>
+
+    <script>
+        document.getElementById('sendBtn').addEventListener('click', function() {
+            const nameInput = document.getElementById('username');
+            const messageInput = document.getElementById('messageText');
+            
+            const name = nameInput.value.trim();
+            const text = messageInput.value.trim();
+
+            if (name === "" || text === "") {
+                alert("Please fill in both fields.");
+                return;
+            }
+
+            const now = new Date();
+            
+            const format = (num) => num < 10 ? '0' + num : num;
+
+            const timeString = `${format(now.getHours())}:${format(now.getMinutes())}:${format(now.getSeconds())}`;
+            const dateString = `${format(now.getDate())}.${format(now.getMonth() + 1)}.${now.getFullYear()}`;
+            const fullDateTime = `${timeString} ${dateString}`;
+
+            const newMessageDiv = document.createElement('div');
+            newMessageDiv.className = 'message-box';
+            
+            newMessageDiv.innerHTML = `
+                <div class="message-header">
+                    <span class="author">${name}</span>
+                    <span class="date">${fullDateTime}</span>
+                </div>
+                <div class="message-body">
+                    ${text}
+                </div>
+            `;
+
+            document.getElementById('messages-list').appendChild(newMessageDiv);
+
+            nameInput.value = '';
+            messageInput.value = '';
+        });
+    </script>
+</body>
+</html>
